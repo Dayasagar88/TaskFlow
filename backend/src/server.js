@@ -5,6 +5,7 @@ const cors = require("cors");
 
 const pool = require("./config/db");
 const authRoutes = require("./modules/auth/auth.route.js");
+const organizationRoutes = require("./modules/organizations/organization.routes");
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use(express.json());
 
 // Auth routes
 app.use("/api/auth", authRoutes);
+app.use("/api/organizations", organizationRoutes);
 
 // Existing health routes
 app.get("/api/health", (req, res) => {
