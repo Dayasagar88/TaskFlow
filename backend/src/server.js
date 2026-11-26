@@ -6,15 +6,23 @@ const cors = require("cors");
 const pool = require("./config/db");
 const authRoutes = require("./modules/auth/auth.route.js");
 const organizationRoutes = require("./modules/organizations/organization.routes");
+const projectRoutes = require("./modules/projects/project.routes");
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 app.use(express.json());
 
 // Auth routes
 app.use("/api/auth", authRoutes);
 app.use("/api/organizations", organizationRoutes);
+app.use("/api", projectRoutes);
 
 // Existing health routes
 app.get("/api/health", (req, res) => {
